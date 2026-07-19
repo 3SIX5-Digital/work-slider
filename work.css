@@ -848,3 +848,43 @@
   .wsx-progress span i{ position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--purple); display:block; }
   .wsx-progress span.wsx-active i{ animation: fillbar 5s linear forwards; }
   @keyframes fillbar{ from{width:0%;} to{width:100%;} }
+
+/* ===== Webflow form bridge ===== */
+.work-form-source{ position:absolute; left:-99999px; top:0; width:360px; }
+.wsx-wf-park{ position:absolute; left:-99999px; top:0; }
+.wsx-card-form.wsx-wf .wsx-form-field,
+.wsx-card-form.wsx-wf .wsx-form-submit,
+.wsx-card-form.wsx-wf .wsx-form-confirm{ display:none !important; }
+.wsx-card-form .work-form-source{ position:relative; left:auto; top:auto; width:100%; margin:0; }
+.wsx-card-form .work-form-source form{ display:flex; flex-direction:column; gap:12px; }
+.wsx-card-form .work-form-source label{ font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin:0 0 2px; font-weight:600; }
+.wsx-card-form .work-form-source input,
+.wsx-card-form .work-form-source textarea{
+  width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.14); border-radius:9px; padding:11px 13px;
+  color:#fff; font:inherit; font-size:14px; outline:none;
+  transition:border-color .2s ease, background .2s ease;
+}
+.wsx-card-form .work-form-source textarea{ min-height:66px; resize:none; }
+.wsx-card-form .work-form-source input::placeholder,
+.wsx-card-form .work-form-source textarea::placeholder{ color:rgba(255,255,255,0.35); }
+.wsx-card-form .work-form-source input:focus,
+.wsx-card-form .work-form-source textarea:focus{ border-color:rgba(143,107,255,0.6); background:rgba(143,107,255,0.08); }
+.wsx-card-form .work-form-source input[type="submit"]{
+  width:auto; align-self:flex-start; margin-top:6px; cursor:pointer;
+  background:var(--purple); border:0; color:#fff; font-weight:600;
+  padding:13px 24px; border-radius:100px; transition:background .2s ease, transform .15s ease;
+}
+.wsx-card-form .work-form-source input[type="submit"]:hover{ background:#a184ff; transform:translateY(-1px); }
+.wsx-card-form .work-form-source .w-form-done{
+  display:none; background:rgba(93,214,180,0.12); border:1px solid rgba(93,214,180,0.4);
+  color:#dff7ee; border-radius:12px; padding:22px; font-size:14px; line-height:1.5;
+}
+.wsx-card-form .work-form-source .w-form-fail{
+  background:rgba(226,75,74,0.14); border:1px solid rgba(226,75,74,0.4);
+  color:#ffd9d9; border-radius:10px; padding:12px 14px; font-size:13px; margin-top:10px;
+}
+.wsx-card-form .work-form-source .g-recaptcha,
+.wsx-card-form .work-form-source .w-form-formrecaptcha{ margin:2px 0; transform-origin:left top; }
+
+.wsx-card-form.wsx-wf .wsx-form-url{ display:none; }

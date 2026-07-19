@@ -597,7 +597,9 @@ function maximize(){
   const card = cards[activeIdx()];
   if(formMode){
     formMode = false;
+    unmountWebflowForm();
     card.classList.remove('wsx-form-mode');
+    card.querySelector('.wsx-card-form').classList.remove('wsx-wf');
     gsap.set(card.querySelector('.wsx-card-form'), { autoAlpha: 0 });
   }
   if(statsMode){
@@ -625,16 +627,47 @@ function maximize(){
   setTimeout(() => startPan(card), 850);
 }
 
+// ---- Webflow form bridge ----
+var wfForm = document.querySelector('.work-form-source');
+var wfPark = document.createElement('div');
+wfPark.className = 'wsx-wf-park';
+document.body.appendChild(wfPark);
+if(wfForm) wfPark.appendChild(wfForm);
+function resetWebflowForm(){
+  if(!wfForm) return;
+  var f = wfForm.querySelector('form');
+  var done = wfForm.querySelector('.w-form-done');
+  var fail = wfForm.querySelector('.w-form-fail');
+  if(f) f.style.display = '';
+  if(done) done.style.display = 'none';
+  if(fail) fail.style.display = 'none';
+  try{ if(window.grecaptcha && typeof grecaptcha.reset === 'function') grecaptcha.reset(); }catch(e){}
+}
+function mountWebflowForm(card, url){
+  if(!wfForm) return;
+  resetWebflowForm();
+  var w = wfForm.querySelector('[name="website"]');
+  if(w) w.value = url || '';
+  var right = card.querySelector('.wsx-form-right');
+  if(right) right.appendChild(wfForm);
+}
+function unmountWebflowForm(){
+  if(wfForm && wfPark) wfPark.appendChild(wfForm);
+}
+
 function openForm(card, url){
   formMode = true;
   clearInterval(timer);
   stage.classList.add('wsx-panel-open');
-  card.querySelector('.wsx-form-url-input').value = (url && url.trim()) ? url : 'yourwebsite.com';
+  const shown = (url && url.trim()) ? url : '';
+  card.querySelector('.wsx-form-url-input').value = shown || 'yourwebsite.com';
   card.classList.add('wsx-form-mode');
   const formEl = card.querySelector('.wsx-card-form');
   formEl.classList.remove('wsx-confirmed');
+  formEl.classList.add('wsx-wf');
   card.querySelector('.wsx-fc-speed').classList.remove('wsx-booked');
-  const formItems = card.querySelectorAll('.wsx-form-kicker, .wsx-form-title, .wsx-form-sub, .wsx-form-url, .wsx-form-field, .wsx-form-submit');
+  mountWebflowForm(card, shown);
+  const formItems = card.querySelectorAll('.wsx-form-kicker, .wsx-form-title, .wsx-form-sub, .wsx-form-url, .work-form-source');
   gsap.set(formEl, { autoAlpha: 1 });
   gsap.killTweensOf(formItems);
   gsap.fromTo(formItems, { autoAlpha: 0, y: 20 },
@@ -648,8 +681,10 @@ function restore(){
   backdrop.classList.remove('wsx-show');
   stage.classList.remove('wsx-modal');
   stage.classList.remove('wsx-panel-open');
+  unmountWebflowForm();
   cards.forEach(c => {
     c.classList.remove('wsx-maximized', 'wsx-form-mode', 'wsx-show-photo', 'wsx-stats-mode', 'wsx-stack-mode', 'wsx-quote-mode');
+    c.querySelector('.wsx-card-form').classList.remove('wsx-wf');
     const lbl = c.querySelector('.wsx-reveal-label'); if(lbl) lbl.textContent = 'View design';
     gsap.set(c.querySelector('.wsx-card-form'), { autoAlpha: 0 });
     gsap.set(c.querySelector('.wsx-card-stats'), { autoAlpha: 0 });
